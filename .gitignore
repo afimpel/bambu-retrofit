@@ -7,3 +7,6 @@ dist
 
 # Artefactos de release (tools/release.sh)
 dist-release/
+
+# Archivos temporales de ntfs-3g (FUSE) al borrar algo abierto
+.fuse_hidden*

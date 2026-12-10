@@ -190,7 +190,7 @@ del binario) está en **[docs/TECNICO.md](docs/TECNICO.md)**.
 │   └── TECNICO.md            explicación técnica detallada
 ├── PROMPT.md                 prompt para adaptarlo a otra CPU con un asistente de IA
 ├── CHANGELOG.md · VERSION · LICENSE
-└── informe-bambu-retrofit-v1.pdf   informe técnico de la v1.0.0
+└── informe-bambu-retrofit-v2.pdf   informe técnico (v2)
 ```
 
 Carpeta de trabajo (fuera del repo, `~/.local/share/bambu-retrofit`):
@@ -239,7 +239,7 @@ Equipo: Dell Precision T7610 · 2× Xeon E5-2687W · Radeon RX 550 · Parrot 7.5
 | Idioma | Interfaz en castellano |
 | **No probado** | Envío a impresora y video en vivo (requieren impresora) |
 
-Detalle en [informe-bambu-retrofit-v1.pdf](informe-bambu-retrofit-v1.pdf).
+Detalle en [informe-bambu-retrofit-v2.pdf](informe-bambu-retrofit-v2.pdf).
 
 ## Solución de problemas
 
@@ -362,6 +362,7 @@ git push && git push origin v1.1.0
 
 | Versión | Fecha | Bambu Studio probado | Notas |
 |---|---|---|---|
+| [1.1.1](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Informe técnico v2 con guías paso a paso |
 | [1.1.0](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Todo unificado como **bambu-retrofit** (con migración automática) |
 | [1.0.0](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Primera versión estable |
 

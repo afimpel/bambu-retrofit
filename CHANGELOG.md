@@ -4,6 +4,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/);
 el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 La versión del proyecto (`VERSION`) es independiente de la de Bambu Studio que compila.
 
+## [1.1.1] — 2026-12-10
+
+### Cambiado
+- Informe técnico v2 (`informe-bambu-retrofit-v2.pdf`), que reemplaza a la v1:
+  nombre bambu-retrofit, guías paso a paso de instalación y de compilación,
+  actualización y desinstalación, y sin rutas propias del equipo de referencia.
+
+### Eliminado
+- `informe-bambu-retrofit-v1.pdf` (y el informe v1 de los assets de las releases anteriores).
+
 ## [1.1.0] — 2026-12-10
 
 Unificación del nombre del proyecto: todo pasa a llamarse **bambu-retrofit**,
@@ -69,5 +79,6 @@ Primera versión estable. Probada con Bambu Studio **v02.09.02.65** en
 ### No verificado
 - Envío de trabajos a la impresora y video en vivo de la cámara.
 
+[1.1.1]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.1
 [1.1.0]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.0
 [1.0.0]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.0.0
