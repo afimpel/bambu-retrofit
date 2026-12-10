@@ -1,0 +1,9 @@
+# Builds locales (enlace a ~/.local/share/bambustudio-xeon/dist)
+dist
+
+*.tgz
+
+# informe-*.pdf NO se ignora: a pedido, el informe se versiona con el proyecto
+
+# Artefactos de release (tools/release.sh)
+dist-release/
