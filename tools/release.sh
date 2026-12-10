@@ -30,10 +30,10 @@ notes=$(awk -v v="$V" '
   f {print}' CHANGELOG.md)
 [[ -n "${notes//[[:space:]]/}" ]] || { echo "Falta la sección '## [$V]' en CHANGELOG.md" >&2; exit 1; }
 
-for s in build.sh bambustudio-xeon.sh install-desktop.sh tools/*.sh; do
+for s in build.sh bambu-retrofit.sh install-desktop.sh tools/*.sh; do
   bash -n "$s" || { echo "Error de sintaxis en $s" >&2; exit 1; }
 done
-if command -v shellcheck >/dev/null; then shellcheck -S error build.sh bambustudio-xeon.sh install-desktop.sh tools/*.sh; fi
+if command -v shellcheck >/dev/null; then shellcheck -S error build.sh bambu-retrofit.sh install-desktop.sh tools/*.sh; fi
 
 echo "$V" > VERSION
 git add -A

@@ -10,7 +10,7 @@ Copiá desde la línea de abajo, reemplazá lo que está entre `<…>` y pegalo.
 
 ```text
 Quiero correr la última versión de Bambu Studio en esta máquina, cuya CPU no
-tiene el set x86-64-v3 (AVX2/FMA/BMI). Partí del proyecto bambustudio-xeon
+tiene el set x86-64-v3 (AVX2/FMA/BMI). Partí del proyecto bambu-retrofit
 (<URL o ruta del repo>), que ya lo resuelve para un Xeon E5-2687W (Sandy Bridge)
 en Debian 13: leé primero README.md y docs/TECNICO.md.
 

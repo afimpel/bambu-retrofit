@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install-desktop.sh — crea los accesos de "Bambu Studio (Xeon)" en el menú de
+# install-desktop.sh — crea los accesos de "Bambu Retrofit" en el menú de
 # aplicaciones y en el escritorio. Idempotente: se puede volver a correr.
 #   ./install-desktop.sh            instala
 #   ./install-desktop.sh --default  además la deja como app por defecto para
@@ -8,30 +8,33 @@
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
-NAME="bambustudio-xeon"
+NAME="bambu-retrofit"
 APPS="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 DESK=$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")
 ICON="$ROOT/share/BambuStudio.svg"
 
 if [[ "${1:-}" == --remove ]]; then
-  rm -f "$APPS/$NAME.desktop" "$DESK/$NAME.desktop"
+  rm -f "$APPS/$NAME.desktop" "$DESK/$NAME.desktop" "$APPS/bambustudio-xeon.desktop" "$DESK/bambustudio-xeon.desktop"
   update-desktop-database "$APPS" 2>/dev/null || true
   echo "Accesos eliminados"; exit 0
 fi
 
+# Accesos del nombre anterior (v1.0.0)
+rm -f "$APPS/bambustudio-xeon.desktop" "$DESK/bambustudio-xeon.desktop"
+
 mkdir -p "$ROOT/share" "$APPS" "$DESK"
-WORK="${BAMBU_WORK:-$HOME/.local/share/bambustudio-xeon}"
+WORK="${BAMBU_WORK:-$HOME/.local/share/bambu-retrofit}"
 for c in "$WORK/dist/current/resources/images/BambuStudio.svg" "$WORK/src/resources/images/BambuStudio.svg"; do
   [[ -f "$c" ]] && { cp -f "$c" "$ICON"; break; }
 done
 [[ -f "$ICON" ]] || ICON="com.bambulab.BambuStudio"   # icono del flatpak como respaldo
 
-L="$ROOT/bambustudio-xeon.sh"
+L="$ROOT/bambu-retrofit.sh"
 cat > "$APPS/$NAME.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=Bambu Studio (Xeon)
+Name=Bambu Retrofit
 GenericName=3D Printing Slicer
 Comment=Bambu Studio compilado para CPU sin AVX2 (-march=sandybridge)
 Icon=$ICON

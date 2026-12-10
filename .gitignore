@@ -1,4 +1,4 @@
-# Builds locales (enlace a ~/.local/share/bambustudio-xeon/dist)
+# Builds locales (enlace a ~/.local/share/bambu-retrofit/dist)
 dist
 
 *.tgz

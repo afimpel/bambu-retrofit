@@ -1,6 +1,6 @@
 # Explicación técnica
 
-Documento de referencia de **bambustudio-xeon 1.0.0**. Todos los números salen de
+Documento de referencia de **bambu-retrofit 1.1.0**. Todos los números salen de
 mediciones hechas en el equipo de referencia el 10/12/2026:
 Dell Precision T7610, 2× Intel Xeon E5-2687W (Sandy Bridge-EP, 8C/16T c/u),
 110 GiB RAM, Radeon RX 550 (radeonsi, Mesa 26.1.6), Parrot 7.5 (base Debian 13),
@@ -95,11 +95,11 @@ activa la versión.
 ## 3. Build reproducible en Docker
 
 ```
-host (Parrot/Debian 13)            contenedor bambu-builder:trixie
+host (Parrot/Debian 13)            contenedor bambu-retrofit-builder:trixie
 ┌────────────────────────┐         ┌──────────────────────────────┐
 │ build.sh               │ docker  │ debian:trixie + toolchain    │
 │ ~/.local/share/        │  run -v │ /work  ← bind mount          │
-│   bambustudio-xeon/ ───┼────────▶│ cmake + ninja + ccache       │
+│   bambu-retrofit/ ─────┼────────▶│ cmake + ninja + ccache       │
 │     src cache dist     │  --user │ (UID/GID del usuario)        │
 └────────────────────────┘         └──────────────────────────────┘
 ```

@@ -4,6 +4,31 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/);
 el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 La versión del proyecto (`VERSION`) es independiente de la de Bambu Studio que compila.
 
+## [1.1.0] — 2026-12-10
+
+Unificación del nombre del proyecto: todo pasa a llamarse **bambu-retrofit**,
+igual que el repositorio.
+
+### Cambiado
+- Lanzador: `bambustudio-xeon.sh` → `bambu-retrofit.sh`.
+- Acceso de menú/escritorio: «Bambu Studio (Xeon)» → **«Bambu Retrofit»**
+  (`bambu-retrofit.desktop`).
+- Carpeta de trabajo: `~/.local/share/bambustudio-xeon` → `~/.local/share/bambu-retrofit`.
+- Logs: `~/.cache/bambustudio-xeon` → `~/.cache/bambu-retrofit`.
+- Imagen Docker: `bambu-builder:trixie` → `bambu-retrofit-builder:trixie`.
+- Informe: `informe-bambustudio-xeon-v1.pdf` → `informe-bambu-retrofit-v1.pdf`
+  (mismo contenido).
+- Prefijo de mensajes: `[bambu-xeon]` → `[bambu-retrofit]`.
+
+### Agregado
+- Migración automática: `build.sh` y `bambu-retrofit.sh` mueven las carpetas
+  del nombre anterior si existen; `install-desktop.sh` borra los accesos viejos.
+
+### Verificado
+- Migración real de una instalación 1.0.0: carpetas movidas, versión activa
+  intacta (`build.sh --check` → «Al día»), accesos y asociaciones
+  (`bambustudio://`, `.3mf`, `.stl`) apuntando a `bambu-retrofit.desktop`.
+
 ## [1.0.0] — 2026-12-10
 
 Primera versión estable. Probada con Bambu Studio **v02.09.02.65** en
@@ -44,4 +69,5 @@ Primera versión estable. Probada con Bambu Studio **v02.09.02.65** en
 ### No verificado
 - Envío de trabajos a la impresora y video en vivo de la cámara.
 
-[1.0.0]: #100--2026-12-10
+[1.1.0]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.0
+[1.0.0]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.0.0

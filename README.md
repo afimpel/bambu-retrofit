@@ -85,10 +85,10 @@ instrucciones que el procesador no tiene.
 ```bash
 git clone https://github.com/afimpel/bambu-retrofit.git && cd bambu-retrofit
 
-./bambustudio-xeon.sh -i          # 1. diagnóstico: qué instrucciones le faltan a tu CPU
+./bambu-retrofit.sh -i          # 1. diagnóstico: qué instrucciones le faltan a tu CPU
 ./build.sh                        # 2. compila la última versión (la primera vez ~1 h)
 ./install-desktop.sh --default    # 3. accesos en menú y escritorio + abre links/archivos
-./bambustudio-xeon.sh             # 4. abrir
+./bambu-retrofit.sh             # 4. abrir
 ```
 
 > 💡 Si ya usás el **Flatpak** de Bambu Studio con tu cuenta, la versión
@@ -98,14 +98,14 @@ git clone https://github.com/afimpel/bambu-retrofit.git && cd bambu-retrofit
 
 | Quiero… | Comando |
 |---|---|
-| Abrir | Menú → **Bambu Studio (Xeon)**, el ícono del escritorio, o `./bambustudio-xeon.sh` |
+| Abrir | Menú → **Bambu Retrofit**, el ícono del escritorio, o `./bambu-retrofit.sh` |
 | Actualizar | `./build.sh` (no hace nada si ya estás al día) |
 | Saber si hay versión nueva | `./build.sh --check` → exit `0` al día, `10` hay que compilar |
-| Actualizar y abrir | Clic derecho en el ícono → *Actualizar y abrir*, o `./bambustudio-xeon.sh -u` |
-| Ver diagnóstico | `./bambustudio-xeon.sh -i` |
-| Usar el Flatpak | `./bambustudio-xeon.sh -f` |
-| Forzar Intel SDE | `./bambustudio-xeon.sh -s` |
-| Config separada del Flatpak | `./bambustudio-xeon.sh -o` |
+| Actualizar y abrir | Clic derecho en el ícono → *Actualizar y abrir*, o `./bambu-retrofit.sh -u` |
+| Ver diagnóstico | `./bambu-retrofit.sh -i` |
+| Usar el Flatpak | `./bambu-retrofit.sh -f` |
+| Forzar Intel SDE | `./bambu-retrofit.sh -s` |
+| Config separada del Flatpak | `./bambu-retrofit.sh -o` |
 | Compilar una versión puntual | `./build.sh v02.09.01.70` · listar: `./build.sh -l` |
 | Ventiladores (Dell) | `./tools/ventiladores-dell.sh max` · `auto` · `estado` |
 
@@ -127,10 +127,10 @@ Variables: BAMBU_WORK (carpeta de trabajo), BAMBU_ARCH
 </details>
 
 <details>
-<summary><b>Todas las opciones de <code>bambustudio-xeon.sh</code></b></summary>
+<summary><b>Todas las opciones de <code>bambu-retrofit.sh</code></b></summary>
 
 ```
-./bambustudio-xeon.sh [opciones] [-- args para bambu-studio]
+./bambu-retrofit.sh [opciones] [-- args para bambu-studio]
   -u  actualizar antes de abrir      -f  usar el Flatpak
   -o  config propia (no la del Flatpak)
   -s  forzar Intel SDE               -n  no reintentar con SDE ante SIGILL
@@ -160,7 +160,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    L[bambustudio-xeon.sh] --> M{¿build local?}
+    L[bambu-retrofit.sh] --> M{¿build local?}
     M -- sí --> N[dist/current<br>+ datadir del Flatpak<br>+ LOCPATH]
     M -- no --> O[Flatpak]
     N & O --> P{¿SIGILL?}
@@ -176,7 +176,7 @@ del binario) está en **[docs/TECNICO.md](docs/TECNICO.md)**.
 ```
 .
 ├── build.sh                  compila, prueba y activa (idempotente)
-├── bambustudio-xeon.sh       lanzador con diagnóstico, locales y respaldo SDE
+├── bambu-retrofit.sh       lanzador con diagnóstico, locales y respaldo SDE
 ├── install-desktop.sh        accesos .desktop y asociaciones de archivos
 ├── tools/
 │   ├── release.sh            publica una versión: tag, tarball y SHA256
@@ -190,10 +190,10 @@ del binario) está en **[docs/TECNICO.md](docs/TECNICO.md)**.
 │   └── TECNICO.md            explicación técnica detallada
 ├── PROMPT.md                 prompt para adaptarlo a otra CPU con un asistente de IA
 ├── CHANGELOG.md · VERSION · LICENSE
-└── informe-bambustudio-xeon-v1.pdf   informe técnico de la v1.0.0
+└── informe-bambu-retrofit-v1.pdf   informe técnico de la v1.0.0
 ```
 
-Carpeta de trabajo (fuera del repo, `~/.local/share/bambustudio-xeon`):
+Carpeta de trabajo (fuera del repo, `~/.local/share/bambu-retrofit`):
 
 ```
 src/              clon de bambulab/BambuStudio (checkout del tag)
@@ -239,7 +239,7 @@ Equipo: Dell Precision T7610 · 2× Xeon E5-2687W · Radeon RX 550 · Parrot 7.5
 | Idioma | Interfaz en castellano |
 | **No probado** | Envío a impresora y video en vivo (requieren impresora) |
 
-Detalle en [informe-bambustudio-xeon-v1.pdf](informe-bambustudio-xeon-v1.pdf).
+Detalle en [informe-bambu-retrofit-v1.pdf](informe-bambu-retrofit-v1.pdf).
 
 ## Solución de problemas
 
@@ -265,7 +265,7 @@ mensaje claro: revisá `deps/OpenMeshCraft/OpenMeshCraft.cmake`.
 <summary><b>La interfaz sale en inglés</b></summary>
 
 Falta el locale del país principal de la traducción (`es_ES` para `es`). El
-lanzador lo compila solo en `~/.local/share/bambustudio-xeon/locale` y usa
+lanzador lo compila solo en `~/.local/share/bambu-retrofit/locale` y usa
 `LOCPATH`. Si querés hacerlo a nivel sistema: `sudo locale-gen es_ES.UTF-8`.
 El panel web de inicio (Library, Online Models) lo sirve Bambu y puede verse en inglés.
 </details>
@@ -275,7 +275,7 @@ El panel web de inicio (Library, Online Models) lo sirve Bambu y puede verse en 
 
 El código propio no tiene instrucciones prohibidas (lo verifica `build.sh`), así
 que el sospechoso es un plugin cerrado (`libagora_rtc_sdk.so`, `libBambuSource.so`).
-El lanzador reintenta solo con Intel SDE. Log: `~/.cache/bambustudio-xeon/`.
+El lanzador reintenta solo con Intel SDE. Log: `~/.cache/bambu-retrofit/`.
 </details>
 
 <details>
@@ -347,7 +347,7 @@ de la versión de Bambu Studio que compila:
 
 | Archivo | Rol |
 |---|---|
-| `VERSION` | versión actual del proyecto (la muestran `build.sh` y `bambustudio-xeon.sh -i`) |
+| `VERSION` | versión actual del proyecto (la muestran `build.sh` y `bambu-retrofit.sh -i`) |
 | `CHANGELOG.md` | qué cambió en cada versión, qué se verificó y qué no |
 | tags `vX.Y.Z` | anotados, con las notas del CHANGELOG |
 | `dist-release/` | tarball `git archive` + `.sha256` + notas (no se versiona) |
@@ -362,6 +362,7 @@ git push && git push origin v1.1.0
 
 | Versión | Fecha | Bambu Studio probado | Notas |
 |---|---|---|---|
+| [1.1.0](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Todo unificado como **bambu-retrofit** (con migración automática) |
 | [1.0.0](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Primera versión estable |
 
 ## Licencia y créditos

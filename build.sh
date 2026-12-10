@@ -17,10 +17,10 @@
 # Sin argumentos: si dist/current ya es el último release para esa arch, no
 # hace nada. Si no, compila, prueba (slice de un cubo) y recién ahí activa.
 #
-# Trabaja en $BAMBU_WORK (default ~/.local/share/bambustudio-xeon, debe ser
+# Trabaja en $BAMBU_WORK (default ~/.local/share/bambu-retrofit, debe ser
 # ext4/xfs/btrfs, NO ntfs-3g). Ahí quedan src/, cache/, logs/ y dist/.
 # Resultado: dist/<tag>-<arch>/ (app lista) y dist/current -> la última.
-# Lo lanza ./bambustudio-xeon.sh. Para actualizar: ./build.sh (y listo).
+# Lo lanza ./bambu-retrofit.sh. Para actualizar: ./build.sh (y listo).
 #
 # Cachés (en cache/, se pueden borrar sin romper nada):
 #   cache/downloads   tarballs de las deps
@@ -33,9 +33,14 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 # Todo lo pesado (código, builds, cachés, dist) va a un filesystem nativo:
 # compilar sobre NTFS/ntfs-3g (FUSE) es decenas de veces más lento.
-WORK="${BAMBU_WORK:-$HOME/.local/share/bambustudio-xeon}"
+# Migración desde el nombre anterior (bambustudio-xeon, v1.0.0)
+for _old in "$HOME/.local/share/bambustudio-xeon" "$HOME/.cache/bambustudio-xeon"; do
+  _new="${_old/bambustudio-xeon/bambu-retrofit}"
+  if [[ -d "$_old" && ! -e "$_new" ]]; then mv "$_old" "$_new" && echo "[bambu-retrofit] migrado: $_old -> $_new"; fi
+done
+WORK="${BAMBU_WORK:-$HOME/.local/share/bambu-retrofit}"
 REPO_URL="https://github.com/bambulab/BambuStudio.git"
-IMAGE="bambu-builder:trixie"
+IMAGE="bambu-retrofit-builder:trixie"
 ARCH="${BAMBU_ARCH:-auto}"
 VERSION=$(cat "$ROOT/VERSION" 2>/dev/null || echo dev)
 JOBS=$(nproc)
@@ -95,7 +100,7 @@ flock -n 9 || die "ya hay otro build corriendo (lock: $WORK/.build.lock)"
 fs=$(findmnt -no FSTYPE --target "$(dirname "$WORK")" 2>/dev/null || true)
 [[ "$fs" == fuseblk || "$fs" == ntfs* || "$fs" == vfat || "$fs" == exfat ]] && \
   die "BAMBU_WORK=$WORK está en $fs: usá un filesystem nativo de Linux"
-info "bambustudio-xeon $VERSION · trabajo en: $WORK ($fs)"
+info "bambu-retrofit $VERSION · trabajo en: $WORK ($fs)"
 info "Versión: $TAG   arch: $ARCH   hilos: $JOBS"
 
 mkdir -p "$WORK"/{cache/downloads,cache/deps,cache/ccache,dist,logs}

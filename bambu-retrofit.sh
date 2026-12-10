@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# bambustudio-xeon.sh — lanza Bambu Studio en CPUs sin AVX2/FMA/BMI2
+# bambu-retrofit.sh — lanza Bambu Studio en CPUs sin AVX2/FMA/BMI2
 # (Xeon Sandy/Ivy Bridge y anteriores).
 #
 # Orden de preferencia:
@@ -10,7 +10,7 @@
 #   libagora_rtc_sdk / libBambuSource, que vienen con AVX2), relanza dentro de
 #   Intel SDE emulando Haswell sólo para las instrucciones que faltan.
 #
-# Uso: bambustudio-xeon.sh [opciones] [-- args para bambu-studio]
+# Uso: bambu-retrofit.sh [opciones] [-- args para bambu-studio]
 #   -u, --update      actualizar antes de lanzar (build local: ./build.sh;
 #                     flatpak: flatpak update)
 #   -f, --flatpak     usar el flatpak aunque exista el build local
@@ -25,7 +25,7 @@
 # Variables:
 #   SDE_DIR   carpeta de Intel SDE (default: /opt/intel-sde o ~/.local/opt/sde)
 #   SDE_CHIP  CPU a emular (default: -hsw = Haswell)
-#   LOG_DIR   logs (default: ~/.cache/bambustudio-xeon)
+#   LOG_DIR   logs (default: ~/.cache/bambu-retrofit)
 #   DATA_DIR  carpeta de datos del build local (default: la del flatpak,
 #             ~/.var/app/com.bambulab.BambuStudio/config/BambuStudio: mismo
 #             login, perfiles, impresoras y plugin de red que el flatpak)
@@ -33,7 +33,12 @@
 set -uo pipefail
 
 ROOT=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
-WORK="${BAMBU_WORK:-$HOME/.local/share/bambustudio-xeon}"   # donde compila ./build.sh
+# Migración desde el nombre anterior (bambustudio-xeon, v1.0.0)
+for _old in "$HOME/.local/share/bambustudio-xeon" "$HOME/.cache/bambustudio-xeon"; do
+  _new="${_old/bambustudio-xeon/bambu-retrofit}"
+  if [[ -d "$_old" && ! -e "$_new" ]]; then mv "$_old" "$_new" && echo "[bambu-retrofit] migrado: $_old -> $_new"; fi
+done
+WORK="${BAMBU_WORK:-$HOME/.local/share/bambu-retrofit}"   # donde compila ./build.sh
 LOCAL_APP="$WORK/dist/current"
 APP_ID="com.bambulab.BambuStudio"
 if [[ -z "${SDE_DIR:-}" ]]; then
@@ -41,7 +46,7 @@ if [[ -z "${SDE_DIR:-}" ]]; then
   SDE_DIR="${SDE_DIR:-/opt/intel-sde}"
 fi
 SDE_CHIP="${SDE_CHIP:--hsw}"
-LOG_DIR="${LOG_DIR:-$HOME/.cache/bambustudio-xeon}"
+LOG_DIR="${LOG_DIR:-$HOME/.cache/bambu-retrofit}"
 SDE_URL_INFO="https://www.intel.com/content/www/us/en/download/684897/intel-software-development-emulator.html"
 
 FLATPAK_DATA="$HOME/.var/app/$APP_ID/config/BambuStudio"
@@ -51,9 +56,9 @@ APP_ARGS=()
 
 c_ok=$'\e[32m' c_warn=$'\e[33m' c_err=$'\e[31m' c_off=$'\e[0m'
 [[ -t 1 ]] || { c_ok= c_warn= c_err= c_off=; }
-info() { printf '%s[bambu-xeon]%s %s\n' "$c_ok" "$c_off" "$*"; }
-warn() { printf '%s[bambu-xeon]%s %s\n' "$c_warn" "$c_off" "$*" >&2; }
-die()  { printf '%s[bambu-xeon]%s %s\n' "$c_err" "$c_off" "$*" >&2; exit 1; }
+info() { printf '%s[bambu-retrofit]%s %s\n' "$c_ok" "$c_off" "$*"; }
+warn() { printf '%s[bambu-retrofit]%s %s\n' "$c_warn" "$c_off" "$*" >&2; }
+die()  { printf '%s[bambu-retrofit]%s %s\n' "$c_err" "$c_off" "$*" >&2; exit 1; }
 
 while (($#)); do
   case "$1" in
@@ -83,7 +88,7 @@ missing=()
 for f in sse4_2 avx avx2 fma bmi1 bmi2 f16c movbe; do has "$f" || missing+=("$f"); done
 
 show_info() {
-  info "bambustudio-xeon $(cat "$ROOT/VERSION" 2>/dev/null || echo dev)"
+  info "bambu-retrofit $(cat "$ROOT/VERSION" 2>/dev/null || echo dev)"
   info "CPU:       $cpu_model"
   info "Microcode: ${ucode:-?}  $(dpkg-query -W -f='(intel-microcode ${Version})' intel-microcode 2>/dev/null || echo '(intel-microcode no instalado)')"
   info "Sockets/hilos: $(lscpu | awk -F: '/^Socket\(s\)/{gsub(/ /,"",$2);print $2}') / $(nproc)"
