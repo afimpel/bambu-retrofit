@@ -11,6 +11,31 @@ The project version (`VERSION`) is independent of the Bambu Studio version it bu
 Cada versión tiene su bloque en castellano y en inglés.
 Each version has a Spanish and an English block.
 
+## [1.1.6] — 2026-12-10
+
+**🇪🇸 Español**
+
+### Verificado
+- MakerWorld funcionando dentro de la app con la cuenta de Bambu, confirmado en
+  uso real. Con eso, la build queda **100 % funcional** en el equipo de
+  referencia, a la par del Flatpak oficial.
+
+### Cambiado
+- README (castellano e inglés): aviso destacado «100 % funcional, incluso con
+  MakerWorld», badge de estado y filas MakerWorld / Resultado en la verificación.
+
+**🇬🇧 English**
+
+### Verified
+- MakerWorld working inside the app with the Bambu account, confirmed in real
+  use. With that, the build is **100 % functional** on the reference machine,
+  on par with the official Flatpak.
+
+### Changed
+- README (Spanish and English): highlighted "100 % functional, even with
+  MakerWorld" notice, status badge and MakerWorld / Result rows in the
+  verification table.
+
 ## [1.1.5] — 2026-12-10
 
 **🇪🇸 Español**
@@ -257,6 +282,7 @@ First stable version. Tested with Bambu Studio **v02.09.02.65** on
 - Sending jobs to the printer and live camera video
   (verified later, in 1.1.2).
 
+[1.1.6]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.6
 [1.1.5]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.5
 [1.1.4]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.4
 [1.1.3]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.3

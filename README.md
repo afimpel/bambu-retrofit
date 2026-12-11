@@ -15,10 +15,16 @@ con un solo comando para actualizar y una prueba automática antes de activar ca
 ![host](https://img.shields.io/badge/host-Debian%2013%20%2F%20Parrot%207-a80030)
 ![build](https://img.shields.io/badge/build-Docker-2496ed)
 ![licencia](https://img.shields.io/badge/licencia-MIT-lightgrey)
+![estado](https://img.shields.io/badge/estado-100%25%20funcional-brightgreen)
 
 🇪🇸 **Español** · [🇬🇧 English](README.en.md)
 
 </div>
+
+> ✅ **100 % funcional**, incluso con **MakerWorld**. En el equipo de referencia
+> anda todo igual que el Flatpak oficial: sesión de Bambu, MakerWorld, laminado,
+> envío e impresión de trabajos, cámara en vivo y AMS. Todo con la build nativa,
+> sin emulación. Detalle en [Verificación](#verificación-de-esta-versión).
 
 ---
 
@@ -259,6 +265,8 @@ Equipo: Dell Precision T7610 · 2× Xeon E5-2687W · Radeon RX 550 · Parrot 7.5
 | Idioma | Interfaz en castellano |
 | Cámara | Video en vivo de la impresora, fluido (`libBambuSource.so` + GStreamer del host, sin SDE) |
 | Impresora | Trabajo enviado e impreso; control del AMS (rebobinado de filamento) desde la app |
+| MakerWorld | Funcionando dentro de la app con la cuenta de Bambu, confirmado en uso real |
+| **Resultado** | ✅ **100 % funcional**, a la par del Flatpak oficial |
 
 Detalle en [informe-bambu-retrofit-v3.pdf](informe-bambu-retrofit-v3.pdf).
 
@@ -383,6 +391,7 @@ git push && git push origin v1.1.0
 
 | Versión | Fecha | Bambu Studio probado | Notas |
 |---|---|---|---|
+| [1.1.6](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Aclarado: 100 % funcional, incluso con MakerWorld |
 | [1.1.5](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | CHANGELOG y notas de las releases bilingües |
 | [1.1.4](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Documentación, formulario e informe en inglés |
 | [1.1.3](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Formulario «Reporte de compatibilidad» para otras CPUs |

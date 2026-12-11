@@ -15,10 +15,16 @@ updated with a single command and automatically tested before each version goes 
 ![host](https://img.shields.io/badge/host-Debian%2013%20%2F%20Parrot%207-a80030)
 ![build](https://img.shields.io/badge/build-Docker-2496ed)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
+![status](https://img.shields.io/badge/status-100%25%20functional-brightgreen)
 
 [🇪🇸 Español](README.md) · 🇬🇧 **English**
 
 </div>
+
+> ✅ **100 % functional**, even with **MakerWorld**. On the reference machine
+> everything works just like the official Flatpak: Bambu login, MakerWorld,
+> slicing, sending and printing jobs, live camera and AMS. All with the native
+> build, no emulation. Details in [Verification](#verification-of-this-version).
 
 ---
 
@@ -272,6 +278,8 @@ Machine: Dell Precision T7610 · 2× Xeon E5-2687W · Radeon RX 550 · Parrot 7.
 | Language | UI in Spanish (the language configured) |
 | Camera | Live video from the printer, smooth (`libBambuSource.so` + host GStreamer, no SDE) |
 | Printer | Job sent and printed; AMS control (filament rewind) from the app |
+| MakerWorld | Working inside the app with the Bambu account, confirmed in real use |
+| **Result** | ✅ **100 % functional**, on par with the official Flatpak |
 
 Details in the technical report [informe-bambu-retrofit-v3-en.pdf](informe-bambu-retrofit-v3-en.pdf).
 
@@ -401,13 +409,14 @@ Bambu Studio version it builds:
 Download a release and verify it:
 
 ```bash
-gh release download v1.1.5 --repo afimpel/bambu-retrofit -p 'bambu-retrofit-v1.1.5.tgz*'
-sha256sum -c bambu-retrofit-v1.1.5.tgz.sha256      # must say "OK"
-tar xzf bambu-retrofit-v1.1.5.tgz && cd bambu-retrofit-v1.1.5
+gh release download v1.1.6 --repo afimpel/bambu-retrofit -p 'bambu-retrofit-v1.1.6.tgz*'
+sha256sum -c bambu-retrofit-v1.1.6.tgz.sha256      # must say "OK"
+tar xzf bambu-retrofit-v1.1.6.tgz && cd bambu-retrofit-v1.1.6
 ```
 
 | Version | Date | Bambu Studio tested | Notes |
 |---|---|---|---|
+| [1.1.6](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Clarified: 100 % functional, even with MakerWorld |
 | [1.1.5](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Bilingual CHANGELOG and release notes |
 | [1.1.4](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | English documentation, compatibility form and report |
 | [1.1.3](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | "Compatibility report" form for other CPUs |
