@@ -213,8 +213,8 @@ the NTFS problem, the GitLab block, locales, binary analysis) is in
 │   └── TECNICO.md            same, in Spanish
 ├── PROMPT.en.md · PROMPT.md  prompt to adapt it to another CPU with an AI assistant
 ├── CHANGELOG.md · VERSION · LICENSE
-├── informe-bambu-retrofit-v3-en.pdf   technical report (English)
-└── informe-bambu-retrofit-v3.pdf      technical report (Spanish)
+├── informe-bambu-retrofit-v4-en.pdf   technical report (English)
+└── informe-bambu-retrofit-v4.pdf      technical report (Spanish)
 ```
 
 Work folder (outside the repo, `~/.local/share/bambu-retrofit`):
@@ -281,7 +281,7 @@ Machine: Dell Precision T7610 · 2× Xeon E5-2687W · Radeon RX 550 · Parrot 7.
 | MakerWorld | Working inside the app with the Bambu account, confirmed in real use |
 | **Result** | ✅ **100 % functional**, on par with the official Flatpak |
 
-Details in the technical report [informe-bambu-retrofit-v3-en.pdf](informe-bambu-retrofit-v3-en.pdf).
+Details in the technical report [informe-bambu-retrofit-v4-en.pdf](informe-bambu-retrofit-v4-en.pdf).
 
 ## Troubleshooting
 
@@ -409,13 +409,14 @@ Bambu Studio version it builds:
 Download a release and verify it:
 
 ```bash
-gh release download v1.1.6 --repo afimpel/bambu-retrofit -p 'bambu-retrofit-v1.1.6.tgz*'
-sha256sum -c bambu-retrofit-v1.1.6.tgz.sha256      # must say "OK"
-tar xzf bambu-retrofit-v1.1.6.tgz && cd bambu-retrofit-v1.1.6
+gh release download v1.1.7 --repo afimpel/bambu-retrofit -p 'bambu-retrofit-v1.1.7.tgz*'
+sha256sum -c bambu-retrofit-v1.1.7.tgz.sha256      # must say "OK"
+tar xzf bambu-retrofit-v1.1.7.tgz && cd bambu-retrofit-v1.1.7
 ```
 
 | Version | Date | Bambu Studio tested | Notes |
 |---|---|---|---|
+| [1.1.7](CHANGELOG.md) | 2026-12-11 | v02.09.02.65 | Report v4 (Spanish and English): 100 % functional, even with MakerWorld |
 | [1.1.6](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Clarified: 100 % functional, even with MakerWorld |
 | [1.1.5](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Bilingual CHANGELOG and release notes |
 | [1.1.4](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | English documentation, compatibility form and report |

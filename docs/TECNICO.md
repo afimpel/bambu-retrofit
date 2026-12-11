@@ -205,7 +205,9 @@ y `libBambuSource.so` cargados; `ldd` de cada plugin sin faltantes.
 
 Probado además con la impresora conectada, todo con la build nativa y sin SDE:
 un **trabajo enviado e impreso**, el **video en vivo** de la cámara fluido y el
-**AMS** respondiendo a los comandos (rebobinado de filamento).
+**AMS** respondiendo a los comandos (rebobinado de filamento). MakerWorld
+funciona dentro de la app con la cuenta de Bambu. Resultado: **100 % funcional**,
+a la par del Flatpak oficial.
 
 ## 6. Intel SDE como respaldo
 

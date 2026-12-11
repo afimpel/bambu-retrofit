@@ -206,7 +206,9 @@ and `libBambuSource.so` loaded; `ldd` of each plugin with nothing missing.
 
 Also tested with the printer connected, all with the native build and without
 SDE: a **job sent and printed**, smooth **live video** from the camera, and the
-**AMS** responding to commands (filament rewind).
+**AMS** responding to commands (filament rewind). MakerWorld works inside
+the app with the Bambu account. Result: **100 % functional**, on par with the
+official Flatpak.
 
 ## 6. Intel SDE as a fallback
 

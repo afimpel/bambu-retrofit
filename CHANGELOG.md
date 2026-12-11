@@ -11,6 +11,38 @@ The project version (`VERSION`) is independent of the Bambu Studio version it bu
 Cada versión tiene su bloque en castellano y en inglés.
 Each version has a Spanish and an English block.
 
+## [1.1.7] — 2026-12-11
+
+**🇪🇸 Español**
+
+### Cambiado
+- Informe técnico v4, en castellano (`informe-bambu-retrofit-v4.pdf`) y en
+  inglés (`informe-bambu-retrofit-v4-en.pdf`), que reemplaza a la v3: resultado
+  «100 % funcional, incluso con MakerWorld», MakerWorld en la verificación,
+  documentación en inglés y formularios de compatibilidad.
+- `docs/TECNICO.md` y `docs/TECHNICAL.md`: MakerWorld y el resultado
+  «100 % funcional» en la sección de paridad con el Flatpak.
+- Descripción del repositorio en GitHub.
+
+### Eliminado
+- `informe-bambu-retrofit-v3.pdf` y `informe-bambu-retrofit-v3-en.pdf`
+  (y sus copias en los assets de las releases anteriores).
+
+**🇬🇧 English**
+
+### Changed
+- Technical report v4, in Spanish (`informe-bambu-retrofit-v4.pdf`) and in
+  English (`informe-bambu-retrofit-v4-en.pdf`), replacing v3: "100 % functional,
+  even with MakerWorld" result, MakerWorld in the verification, English
+  documentation and compatibility forms.
+- `docs/TECNICO.md` and `docs/TECHNICAL.md`: MakerWorld and the
+  "100 % functional" result in the Flatpak parity section.
+- GitHub repository description.
+
+### Removed
+- `informe-bambu-retrofit-v3.pdf` and `informe-bambu-retrofit-v3-en.pdf`
+  (and their copies in the assets of earlier releases).
+
 ## [1.1.6] — 2026-12-10
 
 **🇪🇸 Español**
@@ -282,6 +314,7 @@ First stable version. Tested with Bambu Studio **v02.09.02.65** on
 - Sending jobs to the printer and live camera video
   (verified later, in 1.1.2).
 
+[1.1.7]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.7
 [1.1.6]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.6
 [1.1.5]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.5
 [1.1.4]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.4

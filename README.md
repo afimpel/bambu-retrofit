@@ -201,8 +201,8 @@ del binario) está en **[docs/TECNICO.md](docs/TECNICO.md)**.
 │   └── TECHNICAL.md          la misma, en inglés
 ├── PROMPT.md · PROMPT.en.md  prompt para adaptarlo a otra CPU con un asistente de IA
 ├── CHANGELOG.md · VERSION · LICENSE
-├── informe-bambu-retrofit-v3.pdf      informe técnico (v3)
-└── informe-bambu-retrofit-v3-en.pdf   el mismo informe, en inglés
+├── informe-bambu-retrofit-v4.pdf      informe técnico (v4)
+└── informe-bambu-retrofit-v4-en.pdf   el mismo informe, en inglés
 ```
 
 Carpeta de trabajo (fuera del repo, `~/.local/share/bambu-retrofit`):
@@ -268,7 +268,7 @@ Equipo: Dell Precision T7610 · 2× Xeon E5-2687W · Radeon RX 550 · Parrot 7.5
 | MakerWorld | Funcionando dentro de la app con la cuenta de Bambu, confirmado en uso real |
 | **Resultado** | ✅ **100 % funcional**, a la par del Flatpak oficial |
 
-Detalle en [informe-bambu-retrofit-v3.pdf](informe-bambu-retrofit-v3.pdf).
+Detalle en [informe-bambu-retrofit-v4.pdf](informe-bambu-retrofit-v4.pdf).
 
 ## Solución de problemas
 
@@ -391,6 +391,7 @@ git push && git push origin v1.1.0
 
 | Versión | Fecha | Bambu Studio probado | Notas |
 |---|---|---|---|
+| [1.1.7](CHANGELOG.md) | 2026-12-11 | v02.09.02.65 | Informe v4 (castellano e inglés): 100 % funcional, incluso con MakerWorld |
 | [1.1.6](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Aclarado: 100 % funcional, incluso con MakerWorld |
 | [1.1.5](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | CHANGELOG y notas de las releases bilingües |
 | [1.1.4](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Documentación, formulario e informe en inglés |
