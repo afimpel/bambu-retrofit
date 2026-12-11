@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Guía y solución de problemas
+    url: https://github.com/afimpel/bambu-retrofit#solución-de-problemas
+    about: Antes de reportar un error, revisá la sección de solución de problemas del README.

@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/);
 el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 La versión del proyecto (`VERSION`) es independiente de la de Bambu Studio que compila.
 
+## [1.1.3] — 2026-12-10
+
+### Agregado
+- Formulario de issue «Reporte de compatibilidad» (`.github/ISSUE_TEMPLATE/`)
+  para que quien lo pruebe en otra CPU informe CPU, arquitectura, distro y qué
+  funcionó.
+- Sección «¿Lo probaste en tu CPU?» en el README, con el link al formulario.
+
 ## [1.1.2] — 2026-12-10
 
 ### Verificado
@@ -93,6 +101,7 @@ Primera versión estable. Probada con Bambu Studio **v02.09.02.65** en
 ### No verificado
 - Envío de trabajos a la impresora y video en vivo de la cámara.
 
+[1.1.3]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.3
 [1.1.2]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.2
 [1.1.1]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.1
 [1.1.0]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.0

@@ -30,6 +30,7 @@ con un solo comando para actualizar y una prueba automática antes de activar ca
 - [Cómo funciona](#cómo-funciona)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Compatibilidad con otras CPUs](#compatibilidad-con-otras-cpus)
+- [¿Lo probaste en tu CPU?](#lo-probaste-en-tu-cpu)
 - [Verificación de esta versión](#verificación-de-esta-versión)
 - [Solución de problemas](#solución-de-problemas)
 - [Preguntas frecuentes](#preguntas-frecuentes)
@@ -181,6 +182,7 @@ del binario) está en **[docs/TECNICO.md](docs/TECNICO.md)**.
 ├── tools/
 │   ├── release.sh            publica una versión: tag, tarball y SHA256
 │   └── ventiladores-dell.sh  ventiladores al máximo / automático (dell_smm)
+├── .github/ISSUE_TEMPLATE/   formulario «Reporte de compatibilidad»
 ├── docker/
 │   └── Dockerfile            toolchain Debian 13 (sin código fuente adentro)
 ├── share/
@@ -223,6 +225,20 @@ microarquitectura. Cada arquitectura tiene su caché y su carpeta en `dist/`.
 > "Esperado OK" = el mecanismo es el mismo, pero no se compiló ni se probó en
 > esas CPUs. Para CPUs **sin AVX** (Nehalem/Westmere) el GPU y Mesa también
 > importan: ver [PROMPT.md](PROMPT.md).
+
+## ¿Lo probaste en tu CPU?
+
+La única CPU probada es la del equipo de referencia (Xeon E5-2687W, Sandy Bridge).
+Si lo usás en otra, **contá cómo te fue, haya andado o no**: con cada reporte la
+tabla de arriba pasa de 🟡 «esperado OK» a ✅ probado, o se documenta el problema.
+
+1. Corré `./bambu-retrofit.sh -i` y copiá la salida.
+2. Abrí un [**Reporte de compatibilidad**](https://github.com/afimpel/bambu-retrofit/issues/new?template=compatibilidad.yml).
+3. Completá CPU, arquitectura, distro y qué funcionó (compilar, abrir, imprimir,
+   cámara, AMS). Lleva unos minutos.
+
+Antes de pegar la salida, revisala: incluye rutas de tu carpeta personal y
+podés reemplazar tu usuario por `~`. No pegues tokens ni datos de tu cuenta.
 
 ## Verificación de esta versión
 
@@ -363,6 +379,7 @@ git push && git push origin v1.1.0
 
 | Versión | Fecha | Bambu Studio probado | Notas |
 |---|---|---|---|
+| [1.1.3](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Formulario «Reporte de compatibilidad» para otras CPUs |
 | [1.1.2](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Verificado con la impresora: impresión, cámara en vivo y AMS; informe v3 |
 | [1.1.1](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Informe técnico v2 con guías paso a paso |
 | [1.1.0](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Todo unificado como **bambu-retrofit** (con migración automática) |
