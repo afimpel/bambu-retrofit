@@ -45,7 +45,7 @@ tgz="dist-release/bambu-retrofit-$T.tgz"
 git archive --format=tar.gz --prefix="bambu-retrofit-$T/" -o "$tgz" "$T"
 (cd dist-release && sha256sum "$(basename "$tgz")" > "$(basename "$tgz").sha256")
 { echo "# bambu-retrofit $T"; echo; echo "$notes"; echo;
-  echo "**Artefacto:** \`$(basename "$tgz")\`  "; echo "**SHA256:** \`$(cut -c1-64 "$tgz.sha256")\`"; } \
+  echo "**Artefacto / Artifact:** \`$(basename "$tgz")\`  "; echo "**SHA256:** \`$(cut -c1-64 "$tgz.sha256")\`"; } \
   > "dist-release/RELEASE-$T.md"
 
 echo "Release $T lista:"

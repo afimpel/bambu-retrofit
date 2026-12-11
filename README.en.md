@@ -394,20 +394,21 @@ Bambu Studio version it builds:
 | File | Role |
 |---|---|
 | `VERSION` | current project version (shown by `build.sh` and `bambu-retrofit.sh -i`) |
-| `CHANGELOG.md` | what changed in each version, what was verified and what wasn't (Spanish) |
+| `CHANGELOG.md` | what changed in each version, what was verified and what wasn't (Spanish + English) |
 | `vX.Y.Z` tags | annotated, with the CHANGELOG notes |
 | `dist-release/` | `git archive` tarball + `.sha256` + notes (not versioned) |
 
 Download a release and verify it:
 
 ```bash
-gh release download v1.1.4 --repo afimpel/bambu-retrofit -p 'bambu-retrofit-v1.1.4.tgz*'
-sha256sum -c bambu-retrofit-v1.1.4.tgz.sha256      # must say "OK"
-tar xzf bambu-retrofit-v1.1.4.tgz && cd bambu-retrofit-v1.1.4
+gh release download v1.1.5 --repo afimpel/bambu-retrofit -p 'bambu-retrofit-v1.1.5.tgz*'
+sha256sum -c bambu-retrofit-v1.1.5.tgz.sha256      # must say "OK"
+tar xzf bambu-retrofit-v1.1.5.tgz && cd bambu-retrofit-v1.1.5
 ```
 
 | Version | Date | Bambu Studio tested | Notes |
 |---|---|---|---|
+| [1.1.5](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Bilingual CHANGELOG and release notes |
 | [1.1.4](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | English documentation, compatibility form and report |
 | [1.1.3](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | "Compatibility report" form for other CPUs |
 | [1.1.2](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Verified with the printer: printing, live camera and AMS; report v3 |

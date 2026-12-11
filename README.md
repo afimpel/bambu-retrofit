@@ -369,7 +369,7 @@ de la versión de Bambu Studio que compila:
 | Archivo | Rol |
 |---|---|
 | `VERSION` | versión actual del proyecto (la muestran `build.sh` y `bambu-retrofit.sh -i`) |
-| `CHANGELOG.md` | qué cambió en cada versión, qué se verificó y qué no |
+| `CHANGELOG.md` | qué cambió en cada versión, qué se verificó y qué no (castellano + inglés) |
 | tags `vX.Y.Z` | anotados, con las notas del CHANGELOG |
 | `dist-release/` | tarball `git archive` + `.sha256` + notas (no se versiona) |
 
@@ -383,6 +383,7 @@ git push && git push origin v1.1.0
 
 | Versión | Fecha | Bambu Studio probado | Notas |
 |---|---|---|---|
+| [1.1.5](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | CHANGELOG y notas de las releases bilingües |
 | [1.1.4](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Documentación, formulario e informe en inglés |
 | [1.1.3](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Formulario «Reporte de compatibilidad» para otras CPUs |
 | [1.1.2](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Verificado con la impresora: impresión, cámara en vivo y AMS; informe v3 |

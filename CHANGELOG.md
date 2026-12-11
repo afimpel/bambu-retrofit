@@ -1,10 +1,33 @@
 # Changelog
 
-Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/);
+🇪🇸 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/);
 el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 La versión del proyecto (`VERSION`) es independiente de la de Bambu Studio que compila.
 
+🇬🇧 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+the project uses [Semantic Versioning](https://semver.org/).
+The project version (`VERSION`) is independent of the Bambu Studio version it builds.
+
+Cada versión tiene su bloque en castellano y en inglés.
+Each version has a Spanish and an English block.
+
+## [1.1.5] — 2026-12-10
+
+**🇪🇸 Español**
+
+### Cambiado
+- `CHANGELOG.md` y notas de las releases bilingües (castellano e inglés),
+  incluidas las de las versiones anteriores ya publicadas.
+
+**🇬🇧 English**
+
+### Changed
+- Bilingual `CHANGELOG.md` and release notes (Spanish and English),
+  including those of the versions already published.
+
 ## [1.1.4] — 2026-12-10
+
+**🇪🇸 Español**
 
 ### Agregado
 - Documentación en inglés: `README.en.md`, `docs/TECHNICAL.md`, `PROMPT.en.md`,
@@ -16,7 +39,21 @@ La versión del proyecto (`VERSION`) es independiente de la de Bambu Studio que 
 ### Corregido
 - El comentario del acceso directo ya no dice `-march=sandybridge` fijo.
 
+**🇬🇧 English**
+
+### Added
+- English documentation: `README.en.md`, `docs/TECHNICAL.md`, `PROMPT.en.md`,
+  with a language switcher in each file.
+- English "Compatibility report" issue form (`compatibility.yml`).
+- English edition of technical report v3 (`informe-bambu-retrofit-v3-en.pdf`).
+- Desktop shortcuts with English names (`Name[en]`, `Comment[en]`) depending on the system language.
+
+### Fixed
+- The shortcut comment no longer hardcodes `-march=sandybridge`.
+
 ## [1.1.3] — 2026-12-10
+
+**🇪🇸 Español**
 
 ### Agregado
 - Formulario de issue «Reporte de compatibilidad» (`.github/ISSUE_TEMPLATE/`)
@@ -24,7 +61,16 @@ La versión del proyecto (`VERSION`) es independiente de la de Bambu Studio que 
   funcionó.
 - Sección «¿Lo probaste en tu CPU?» en el README, con el link al formulario.
 
+**🇬🇧 English**
+
+### Added
+- "Compatibility report" issue form (`.github/ISSUE_TEMPLATE/`) so anyone who
+  tries it on another CPU can report CPU, architecture, distro and what worked.
+- "Tried it on your CPU?" section in the README, linking to the form.
+
 ## [1.1.2] — 2026-12-10
+
+**🇪🇸 Español**
 
 ### Verificado
 - Con la impresora conectada, con la build nativa y sin Intel SDE: envío e
@@ -38,7 +84,23 @@ La versión del proyecto (`VERSION`) es independiente de la de Bambu Studio que 
 ### Eliminado
 - `informe-bambu-retrofit-v2.pdf`.
 
+**🇬🇧 English**
+
+### Verified
+- With the printer connected, using the native build and without Intel SDE:
+  sending and printing a job, live camera video and AMS control
+  (filament rewind).
+
+### Changed
+- Technical report v3 (`informe-bambu-retrofit-v3.pdf`), replacing v2:
+  adds those tests to the verification.
+
+### Removed
+- `informe-bambu-retrofit-v2.pdf`.
+
 ## [1.1.1] — 2026-12-10
+
+**🇪🇸 Español**
 
 ### Cambiado
 - Informe técnico v2 (`informe-bambu-retrofit-v2.pdf`), que reemplaza a la v1:
@@ -48,7 +110,19 @@ La versión del proyecto (`VERSION`) es independiente de la de Bambu Studio que 
 ### Eliminado
 - `informe-bambu-retrofit-v1.pdf` (y el informe v1 de los assets de las releases anteriores).
 
+**🇬🇧 English**
+
+### Changed
+- Technical report v2 (`informe-bambu-retrofit-v2.pdf`), replacing v1:
+  bambu-retrofit name, step-by-step install and build guides, update and
+  uninstall, and no paths specific to the reference machine.
+
+### Removed
+- `informe-bambu-retrofit-v1.pdf` (and the v1 report from the assets of earlier releases).
+
 ## [1.1.0] — 2026-12-10
+
+**🇪🇸 Español**
 
 Unificación del nombre del proyecto: todo pasa a llamarse **bambu-retrofit**,
 igual que el repositorio.
@@ -73,7 +147,34 @@ igual que el repositorio.
   intacta (`build.sh --check` → «Al día»), accesos y asociaciones
   (`bambustudio://`, `.3mf`, `.stl`) apuntando a `bambu-retrofit.desktop`.
 
+**🇬🇧 English**
+
+Project name unified: everything is now called **bambu-retrofit**, like the
+repository.
+
+### Changed
+- Launcher: `bambustudio-xeon.sh` → `bambu-retrofit.sh`.
+- Menu/desktop shortcut: "Bambu Studio (Xeon)" → **"Bambu Retrofit"**
+  (`bambu-retrofit.desktop`).
+- Work folder: `~/.local/share/bambustudio-xeon` → `~/.local/share/bambu-retrofit`.
+- Logs: `~/.cache/bambustudio-xeon` → `~/.cache/bambu-retrofit`.
+- Docker image: `bambu-builder:trixie` → `bambu-retrofit-builder:trixie`.
+- Report: `informe-bambustudio-xeon-v1.pdf` → `informe-bambu-retrofit-v1.pdf`
+  (same content).
+- Message prefix: `[bambu-xeon]` → `[bambu-retrofit]`.
+
+### Added
+- Automatic migration: `build.sh` and `bambu-retrofit.sh` move the folders with
+  the old name if they exist; `install-desktop.sh` removes the old shortcuts.
+
+### Verified
+- Real migration of a 1.0.0 install: folders moved, active version intact
+  (`build.sh --check` → "Al día" / up to date), shortcuts and associations
+  (`bambustudio://`, `.3mf`, `.stl`) pointing to `bambu-retrofit.desktop`.
+
 ## [1.0.0] — 2026-12-10
+
+**🇪🇸 Español**
 
 Primera versión estable. Probada con Bambu Studio **v02.09.02.65** en
 2× Xeon E5-2687W (Sandy Bridge-EP), Parrot 7.5 / Debian 13, KDE Wayland.
@@ -111,8 +212,52 @@ Primera versión estable. Probada con Bambu Studio **v02.09.02.65** en
   `libBambuSource.so` cargados; interfaz en castellano.
 
 ### No verificado
-- Envío de trabajos a la impresora y video en vivo de la cámara.
+- Envío de trabajos a la impresora y video en vivo de la cámara
+  (se verificaron después, en la 1.1.2).
 
+**🇬🇧 English**
+
+First stable version. Tested with Bambu Studio **v02.09.02.65** on
+2× Xeon E5-2687W (Sandy Bridge-EP), Parrot 7.5 / Debian 13, KDE Wayland.
+
+### Added
+- `build.sh`: builds the latest official Bambu Studio release in Docker
+  (Debian 13) with the CPU's `-march` (`auto` by default, detected with gcc).
+  - If `dist/current` is already that tag + arch, it does nothing (`--force` to force).
+  - `--check`: exit 0 up to date / 10 needs a build.
+  - Dependencies cached by hash of `deps/` + arch; 20 GB ccache.
+  - Safe activation: `ldd` with nothing missing, 0 AVX2/FMA/BMI instructions
+    outside dispatch and a slice of the test cube; if anything fails, the
+    previous version stays.
+  - `flock` against simultaneous builds; the last 3 versions are kept.
+  - Refuses to build on NTFS/FUSE, vfat and exfat.
+  - OpenMeshCraft's Eigen: generic GitLab (403) → GitHub mirror replacement of
+    the same commit, with recomputed SHA256.
+  - `-march` applied to GMP as well (it ignores the environment's `CFLAGS`).
+- `bambustudio-xeon.sh`: launcher with diagnostics (`-i`), local build using
+  the Flatpak's data folder, Flatpak as fallback, relaunch under Intel SDE on
+  `SIGILL`, optional `numactl` and rotated logs.
+  - Generates missing locales without root (`localedef` + `LOCPATH`) so the UI
+    shows in the configured language.
+- `install-desktop.sh`: menu and desktop shortcuts with actions (update, SDE,
+  Flatpak); `--default` for `bambustudio://`, `.3mf`, `.stl`, `.step`, `.obj`,
+  `.amf`; `--remove`.
+- `tools/ventiladores-dell.sh`: fans to max / automatic / status via
+  `dell_smm`, finding the hwmon by name.
+- Documentation: `README.md`, `docs/TECNICO.md`, `PROMPT.md`,
+  `informe-bambustudio-xeon-v1.pdf`.
+
+### Verified
+- 14,428 AVX2/FMA/BMI instructions, all in code with dispatch; 0 outside.
+- `ldd` with nothing missing; cube slice in 0.54 s (8,172 lines of G-code).
+- GUI logged in, MakerWorld, `libbambu_networking.so` and `libBambuSource.so`
+  loaded; UI in Spanish.
+
+### Not verified
+- Sending jobs to the printer and live camera video
+  (verified later, in 1.1.2).
+
+[1.1.5]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.5
 [1.1.4]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.4
 [1.1.3]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.3
 [1.1.2]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.2
