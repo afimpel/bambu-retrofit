@@ -11,6 +11,24 @@ The project version (`VERSION`) is independent of the Bambu Studio version it bu
 Cada versión tiene su bloque en castellano y en inglés.
 Each version has a Spanish and an English block.
 
+## [1.1.8] — 2026-12-11
+
+**🇪🇸 Español**
+
+### Cambiado
+- Informes renombrados con el idioma en el nombre:
+  `informe-bambu-retrofit-v4.pdf` → `informe-bambu-retrofit-v4-es.pdf` y
+  `informe-bambu-retrofit-v4-en.pdf` → `report-bambu-retrofit-v4-en.pdf`.
+  Mismo contenido; el informe en inglés cita el nombre nuevo del de castellano.
+
+**🇬🇧 English**
+
+### Changed
+- Reports renamed with the language in the name:
+  `informe-bambu-retrofit-v4.pdf` → `informe-bambu-retrofit-v4-es.pdf` and
+  `informe-bambu-retrofit-v4-en.pdf` → `report-bambu-retrofit-v4-en.pdf`.
+  Same content; the English report cites the Spanish one by its new name.
+
 ## [1.1.7] — 2026-12-11
 
 **🇪🇸 Español**
@@ -314,6 +332,7 @@ First stable version. Tested with Bambu Studio **v02.09.02.65** on
 - Sending jobs to the printer and live camera video
   (verified later, in 1.1.2).
 
+[1.1.8]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.8
 [1.1.7]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.7
 [1.1.6]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.6
 [1.1.5]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.5
