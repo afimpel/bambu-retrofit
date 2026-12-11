@@ -16,6 +16,8 @@ con un solo comando para actualizar y una prueba automática antes de activar ca
 ![build](https://img.shields.io/badge/build-Docker-2496ed)
 ![licencia](https://img.shields.io/badge/licencia-MIT-lightgrey)
 
+🇪🇸 **Español** · [🇬🇧 English](README.en.md)
+
 </div>
 
 ---
@@ -182,17 +184,19 @@ del binario) está en **[docs/TECNICO.md](docs/TECNICO.md)**.
 ├── tools/
 │   ├── release.sh            publica una versión: tag, tarball y SHA256
 │   └── ventiladores-dell.sh  ventiladores al máximo / automático (dell_smm)
-├── .github/ISSUE_TEMPLATE/   formulario «Reporte de compatibilidad»
+├── .github/ISSUE_TEMPLATE/   formularios «Reporte de compatibilidad» (ES / EN)
 ├── docker/
 │   └── Dockerfile            toolchain Debian 13 (sin código fuente adentro)
 ├── share/
 │   ├── BambuStudio.svg       ícono
 │   └── test-cube.stl         cubo de 20 mm para la prueba post-build
 ├── docs/
-│   └── TECNICO.md            explicación técnica detallada
-├── PROMPT.md                 prompt para adaptarlo a otra CPU con un asistente de IA
+│   ├── TECNICO.md            explicación técnica detallada
+│   └── TECHNICAL.md          la misma, en inglés
+├── PROMPT.md · PROMPT.en.md  prompt para adaptarlo a otra CPU con un asistente de IA
 ├── CHANGELOG.md · VERSION · LICENSE
-└── informe-bambu-retrofit-v3.pdf   informe técnico (v3)
+├── informe-bambu-retrofit-v3.pdf      informe técnico (v3)
+└── informe-bambu-retrofit-v3-en.pdf   el mismo informe, en inglés
 ```
 
 Carpeta de trabajo (fuera del repo, `~/.local/share/bambu-retrofit`):
@@ -379,6 +383,7 @@ git push && git push origin v1.1.0
 
 | Versión | Fecha | Bambu Studio probado | Notas |
 |---|---|---|---|
+| [1.1.4](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Documentación, formulario e informe en inglés |
 | [1.1.3](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Formulario «Reporte de compatibilidad» para otras CPUs |
 | [1.1.2](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Verificado con la impresora: impresión, cámara en vivo y AMS; informe v3 |
 | [1.1.1](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Informe técnico v2 con guías paso a paso |

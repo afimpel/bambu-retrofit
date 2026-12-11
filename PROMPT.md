@@ -1,5 +1,7 @@
 # Prompt: Bambu Studio en una CPU sin AVX2
 
+🇪🇸 **Español** · [🇬🇧 English](PROMPT.en.md)
+
 Prompt para pegar en un asistente de IA **con acceso a terminal** (por ejemplo
 Claude Code) en una máquina con una CPU anterior a x86-64-v3: Xeon E5 v1/v2,
 Core i 2ª/3ª generación, Xeon X5600/X5500, AMD FX/Opteron, etc.

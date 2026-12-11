@@ -1,0 +1,121 @@
+name: Compatibility report (English)
+description: Tell us how bambu-retrofit worked on your CPU (whether it worked or not).
+title: "[Compatibility] <CPU> — <distro>"
+labels: ["compatibilidad"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying it! Each report moves a CPU from 🟡 "expected OK" to
+        ✅ tested (or uncovers a problem) in the
+        [compatibility table](https://github.com/afimpel/bambu-retrofit/blob/main/README.en.md#compatibility-with-other-cpus).
+        Reports that went well are as useful as the ones that failed.
+
+  - type: input
+    id: cpu
+    attributes:
+      label: CPU
+      description: Exact model (the "CPU" line of `./bambu-retrofit.sh -i`).
+      placeholder: "Intel Xeon E5-2680 v2 / AMD FX-8350 / Intel Core i7-3770"
+    validations:
+      required: true
+
+  - type: input
+    id: arch
+    attributes:
+      label: Architecture used (-march)
+      description: The one shown in "Build local … arch=" by `./bambu-retrofit.sh -i`, or the one you passed with `-a`.
+      placeholder: "ivybridge"
+    validations:
+      required: true
+
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and desktop
+      placeholder: "Debian 13, KDE Plasma (Wayland)"
+    validations:
+      required: true
+
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      description: The "GPU" line of `./bambu-retrofit.sh -i`.
+      placeholder: "AMD Radeon RX 550 (radeonsi)"
+    validations:
+      required: false
+
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: bambu-retrofit (the `VERSION` file) and the compiled Bambu Studio (tag).
+      placeholder: "bambu-retrofit 1.1.4 · Bambu Studio v02.09.02.65"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: builds
+    attributes:
+      label: Did it build? (`./build.sh` ended with "Listo")
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: launches
+    attributes:
+      label: Does the UI open?
+      options:
+        - "Yes, with the local build"
+        - "Only under Intel SDE"
+        - "It doesn't open"
+        - "Didn't get that far"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: tested
+    attributes:
+      label: What worked?
+      description: Only tick what you tried and worked.
+      options:
+        - label: Slicing a model
+        - label: Logging in / MakerWorld
+        - label: Sending a job and printing
+        - label: Live camera
+        - label: AMS control
+        - label: UI in my language
+
+  - type: input
+    id: printer
+    attributes:
+      label: Printer (if you tried it)
+      placeholder: "P1S + AMS"
+    validations:
+      required: false
+
+  - type: textarea
+    id: info
+    attributes:
+      label: Output of `./bambu-retrofit.sh -i`
+      description: |
+        Paste it in full. Review it first: it includes paths in your home
+        folder (e.g. your username); you can replace that with `~`.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: problems
+    attributes:
+      label: Problems or comments
+      description: |
+        If something failed: what you did, what happened, and the end of the log
+        (`~/.local/share/bambu-retrofit/logs/` for the build,
+        `~/.cache/bambu-retrofit/` for the app). Don't paste tokens or account data.
+    validations:
+      required: false

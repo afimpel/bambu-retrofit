@@ -1,6 +1,8 @@
 # Explicación técnica
 
-Documento de referencia de **bambu-retrofit 1.1.0**. Todos los números salen de
+🇪🇸 **Español** · [🇬🇧 English](TECHNICAL.md)
+
+Documento de referencia de **bambu-retrofit**. Todos los números salen de
 mediciones hechas en el equipo de referencia el 10/12/2026:
 Dell Precision T7610, 2× Intel Xeon E5-2687W (Sandy Bridge-EP, 8C/16T c/u),
 110 GiB RAM, Radeon RX 550 (radeonsi, Mesa 26.1.6), Parrot 7.5 (base Debian 13),

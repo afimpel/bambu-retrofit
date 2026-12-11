@@ -36,7 +36,9 @@ Type=Application
 Version=1.0
 Name=Bambu Retrofit
 GenericName=3D Printing Slicer
-Comment=Bambu Studio compilado para CPU sin AVX2 (-march=sandybridge)
+Comment=Bambu Studio compilado para CPUs sin AVX2
+Comment[en]=Bambu Studio built for CPUs without AVX2
+Comment[es]=Bambu Studio compilado para CPUs sin AVX2
 Icon=$ICON
 Exec="$L" %F
 Terminal=false
@@ -49,14 +51,17 @@ Actions=update;sde;flatpak;
 
 [Desktop Action update]
 Name=Actualizar (recompilar última versión) y abrir
+Name[en]=Update (build latest release) and open
 Exec=x-terminal-emulator -e "$L" --update
 
 [Desktop Action sde]
 Name=Abrir con emulación Intel SDE (si crashea)
+Name[en]=Open under Intel SDE emulation (if it crashes)
 Exec="$L" --sde
 
 [Desktop Action flatpak]
 Name=Abrir versión Flatpak
+Name[en]=Open the Flatpak version
 Exec="$L" --flatpak
 EOF
 

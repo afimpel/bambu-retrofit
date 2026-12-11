@@ -4,6 +4,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/);
 el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 La versión del proyecto (`VERSION`) es independiente de la de Bambu Studio que compila.
 
+## [1.1.4] — 2026-12-10
+
+### Agregado
+- Documentación en inglés: `README.en.md`, `docs/TECHNICAL.md`, `PROMPT.en.md`,
+  con selector de idioma en cada archivo.
+- Formulario de issue «Compatibility report» en inglés (`compatibility.yml`).
+- Informe técnico v3 en inglés (`informe-bambu-retrofit-v3-en.pdf`).
+- Accesos directos con nombres en inglés (`Name[en]`, `Comment[en]`) según el idioma del sistema.
+
+### Corregido
+- El comentario del acceso directo ya no dice `-march=sandybridge` fijo.
+
 ## [1.1.3] — 2026-12-10
 
 ### Agregado
@@ -101,6 +113,7 @@ Primera versión estable. Probada con Bambu Studio **v02.09.02.65** en
 ### No verificado
 - Envío de trabajos a la impresora y video en vivo de la cámara.
 
+[1.1.4]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.4
 [1.1.3]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.3
 [1.1.2]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.2
 [1.1.1]: https://github.com/afimpel/bambu-retrofit/releases/tag/v1.1.1

@@ -3,3 +3,6 @@ contact_links:
   - name: Guía y solución de problemas
     url: https://github.com/afimpel/bambu-retrofit#solución-de-problemas
     about: Antes de reportar un error, revisá la sección de solución de problemas del README.
+  - name: Troubleshooting guide (English)
+    url: https://github.com/afimpel/bambu-retrofit/blob/main/README.en.md#troubleshooting
+    about: Before reporting a bug, check the README's troubleshooting section.
