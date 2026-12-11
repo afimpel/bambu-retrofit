@@ -190,7 +190,7 @@ del binario) está en **[docs/TECNICO.md](docs/TECNICO.md)**.
 │   └── TECNICO.md            explicación técnica detallada
 ├── PROMPT.md                 prompt para adaptarlo a otra CPU con un asistente de IA
 ├── CHANGELOG.md · VERSION · LICENSE
-└── informe-bambu-retrofit-v2.pdf   informe técnico (v2)
+└── informe-bambu-retrofit-v3.pdf   informe técnico (v3)
 ```
 
 Carpeta de trabajo (fuera del repo, `~/.local/share/bambu-retrofit`):
@@ -237,9 +237,10 @@ Equipo: Dell Precision T7610 · 2× Xeon E5-2687W · Radeon RX 550 · Parrot 7.5
 | GUI | Abre con sesión iniciada, proyectos recientes y MakerWorld |
 | Plugins | `libbambu_networking.so` y `libBambuSource.so` cargados |
 | Idioma | Interfaz en castellano |
-| **No probado** | Envío a impresora y video en vivo (requieren impresora) |
+| Cámara | Video en vivo de la impresora, fluido (`libBambuSource.so` + GStreamer del host, sin SDE) |
+| Impresora | Trabajo enviado e impreso; control del AMS (rebobinado de filamento) desde la app |
 
-Detalle en [informe-bambu-retrofit-v2.pdf](informe-bambu-retrofit-v2.pdf).
+Detalle en [informe-bambu-retrofit-v3.pdf](informe-bambu-retrofit-v3.pdf).
 
 ## Solución de problemas
 
@@ -362,6 +363,7 @@ git push && git push origin v1.1.0
 
 | Versión | Fecha | Bambu Studio probado | Notas |
 |---|---|---|---|
+| [1.1.2](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Verificado con la impresora: impresión, cámara en vivo y AMS; informe v3 |
 | [1.1.1](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Informe técnico v2 con guías paso a paso |
 | [1.1.0](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Todo unificado como **bambu-retrofit** (con migración automática) |
 | [1.0.0](CHANGELOG.md) | 2026-12-10 | v02.09.02.65 | Primera versión estable |

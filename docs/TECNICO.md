@@ -201,6 +201,10 @@ el `exit` temprano y se agregó `|| true`.
 Verificado con el proceso corriendo (`/proc/<pid>/maps`): `libbambu_networking.so`
 y `libBambuSource.so` cargados; `ldd` de cada plugin sin faltantes.
 
+Probado además con la impresora conectada, todo con la build nativa y sin SDE:
+un **trabajo enviado e impreso**, el **video en vivo** de la cámara fluido y el
+**AMS** respondiendo a los comandos (rebobinado de filamento).
+
 ## 6. Intel SDE como respaldo
 
 [Intel Software Development Emulator](https://www.intel.com/content/www/us/en/download/684897/intel-software-development-emulator.html)
